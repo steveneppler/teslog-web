@@ -1,6 +1,6 @@
 FROM php:8.3-fpm-alpine
 
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache && apk add --no-cache \
     nginx \
     supervisor \
     sqlite-dev \
@@ -38,7 +38,7 @@ RUN npm ci
 
 COPY . .
 RUN composer dump-autoload --optimize
-RUN npm run build
+RUN npm run build && rm -rf node_modules
 
 RUN mkdir -p /var/log/supervisor
 
